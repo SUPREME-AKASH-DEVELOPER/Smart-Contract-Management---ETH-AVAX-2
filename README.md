@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# Academic Records
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A report card nobody can quietly change. Fill one in, press a wax seal onto it, then change a single mark and watch the seal crack.
 
-## Available Scripts
+![A paper report card with a wax seal](public/og.jpg)
 
-In the project directory, you can run:
+A smart contract keeps the proof. It never sees the student's name or marks.
 
-### `npm start`
+## Why it works this way
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The first version of this project stored each student's name and grade directly on the blockchain, and anyone at all could write to it. Both were mistakes. A public chain can be read by everyone and never forgets, and a record anyone can write proves nothing.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+So now:
 
-### `npm test`
+- **Only a fingerprint goes on the chain.** It's a 32-byte number made from every letter and mark on the card. Change anything and the number is completely different.
+- **Every card carries a secret random number.** Without it, someone could work out a mark by trying all the possible ones.
+- **Only approved schools can seal**, and only the registrar can approve a school.
+- **A card can be cancelled** by the school that sealed it or by the registrar, but never deleted or sealed again.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## The pages
 
-### `npm run build`
+| Page | What you do there |
+| --- | --- |
+| Make a card | Fill it in, seal it, try to cheat, download it or copy a link |
+| Check one | Open a card you were given: real, cancelled, or not the sealed one |
+| The chain | See everything the contract has recorded, approve schools, cancel cards |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Two chains
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Practice chain.** This is the default. The compiled contract runs in a real Ethereum virtual machine inside your browser tab. It's free and there's nothing to install, but only your browser can see it.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Test networks.** With a wallet such as MetaMask on Sepolia or Avalanche Fuji, you can put your own copy of the contract online, and then other people can check your cards. The app refuses every other network, so it can't spend real money.
 
-### `npm run eject`
+## The contract
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+[`contracts/AcademicRecords.sol`](contracts/AcademicRecords.sol)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Function | Who can call it |
+| --- | --- |
+| `seal(card)` | An approved school |
+| `cancel(card)` | The school that sealed it, or the registrar |
+| `setSchool(school, allowed)` | The registrar, who is whoever created the contract |
+| `check(card)` | Anyone, for free |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+It's about 60 lines with no libraries. It hasn't been audited, so treat it as a learning project.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Run it
 
-## Learn More
+```bash
+npm install
+npm run dev        # http://localhost:8080
+npm test           # 15 checks, most of them against the real contract
+npm run compile    # after changing the Solidity
+npm run build
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+One of the tests compiles the Solidity again and fails if the app is using an old copy.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Limits
 
-### Code Splitting
+- The seal proves a card is what the school sealed. It can't prove the school was right.
+- Someone who has the card file has everything on it, so share it as carefully as the paper one.
+- If a school's key is stolen, the thief can seal cards until the registrar removes that school.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Built with React, TypeScript, Solidity, viem and EthereumJS.
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Made by [Akash Lakhwan](https://akash-portfolio-ashy.vercel.app/)

@@ -1,0 +1,27 @@
+@import "./paper.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #1e1c22; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body { @apply font-sans text-[1.06rem] text-ink antialiased; line-height: 1.5; }
+  h1, h2, h3 { @apply font-serif; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; } p, li { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #f0bfcf; outline-offset: 3px; border-radius: 6px; } .on-paper :focus-visible { outline-color: #5a209f; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[84rem] px-4 sm:px-8; }
+  .btn { @apply inline-flex min-h-[3.3rem] cursor-pointer items-center justify-center rounded-xl bg-pink px-7 text-[1.1rem] font-bold text-night transition-colors hover:bg-white disabled:cursor-default disabled:opacity-60; } .on-paper .btn { @apply bg-violet text-white hover:bg-night; }
+  .link { @apply inline-flex min-h-11 cursor-pointer items-center font-bold text-link underline decoration-2 underline-offset-4 hover:decoration-4 disabled:opacity-60; }
+  .chip { @apply inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl px-4 font-semibold shadow-[inset_0_0_0_1.5px_#6d6675] hover:shadow-[inset_0_0_0_1.5px_#f0bfcf]; }
+  .big { font-size: clamp(2.7rem, 5.6vw, 5rem); line-height: 0.98; letter-spacing: -0.035em; }
+  .lead { @apply mt-6 max-w-[38ch] text-xl leading-relaxed text-soft; }
+  .field { @apply min-h-[3.2rem] w-full rounded-lg border-0 bg-[#fffaf1] px-4 text-night shadow-[inset_0_0_0_1.5px_#a08c6b] placeholder:text-[#6a5c62]; }
+  .write { @apply min-h-11 w-full min-w-0 rounded border-0 bg-transparent px-1.5 text-inherit transition-colors placeholder:text-[#75614b] hover:bg-white/35 focus:bg-white/50; }
+  .shadow-card { box-shadow: 0 1px 2px rgb(8 5 14 / 0.5), 0 1.4rem 2rem -0.8rem rgb(8 5 14 / 0.9); }
+}
+/* An examiner's circle round the grade. */
+.ringed { position: relative; display: inline-grid; place-items: center; min-width: 3.4rem; height: 3.2rem; } .ringed::after { content: ""; position: absolute; inset: 0 -0.15rem; border: 3px solid #96305a; border-radius: 48% 52% 55% 45% / 56% 48% 52% 44%; rotate: -7deg; opacity: 0.85; }
+/* Wax */
+.seal { filter: drop-shadow(0 4px 3px rgb(40 5 20 / 0.5)) drop-shadow(0 12px 12px rgb(40 5 20 / 0.45)); } .seal.whole { animation: press 0.55s cubic-bezier(0.3, 0, 0.2, 1); } @keyframes press { 0% { transform: scale(1.7) rotate(-14deg); opacity: 0; } 55% { transform: scale(0.94) rotate(1deg); opacity: 1; } 75% { transform: scale(1.03); } 100% { transform: none; } }
+.half { transform-origin: 100px 100px; } .half.l { transform: translate(-9px, 5px) rotate(-7deg); animation: left 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); } .half.r { transform: translate(10px, 8px) rotate(8deg); animation: right 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); } @keyframes left { from { transform: none; } } @keyframes right { from { transform: none; } } .crumbs { animation: crumbs 0.5s ease-in; } @keyframes crumbs { from { transform: translateY(-60px); opacity: 0; } }
